@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save $30 On Your Next HVAC Service — CLIMAFORGE</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #050A12;
+  --dark: #0A1220;
+  --navy: #0D1F3C;
+  --teal: #00D4D4;
+  --teal-dim: #0BA5A5;
+  --orange: #FF5500;
+  --orange-dim: #E8560A;
+  --white: #FFFFFF;
+  --gray: #8892A4;
+  --light: #C8D3E0;
+  --border: rgba(0,212,212,0.15);
+  --glow-teal: 0 0 30px rgba(0,212,212,0.3);
+  --glow-orange: 0 0 30px rgba(255,85,0,0.4);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: "Barlow", sans-serif; background: var(--black); color: var(--light); overflow-x: hidden; }
+#particle-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.4; }
+.z { position: relative; z-index: 2; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(5,10,18,0.94); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px; height: 72px;
+  display: flex; align-items: center; justify-content: space-between;
+  animation: slideDown 0.6s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.nav-logo img { height: 50px; width: auto; filter: brightness(0) invert(1); transition: filter 0.3s ease; }
+.nav-logo img:hover { filter: brightness(0) invert(1) drop-shadow(0 0 10px var(--teal)); }
+.nav-right { display: flex; align-items: center; gap: 24px; }
+.nav-phone { color: var(--teal); font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.05em; text-decoration: none; transition: all 0.3s; }
+.nav-phone:hover { text-shadow: var(--glow-teal); }
+.nav-cta { background: var(--orange); color: var(--white); font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 22px; border-radius: 6px; text-decoration: none; box-shadow: var(--glow-orange); transition: all 0.3s; }
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(255,85,0,0.6); }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 100px 48px; }
+.hero-bg-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,212,212,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,212,0.025) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 80%); }
+.hero-glow-1 { position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(0,212,212,0.07) 0%, transparent 70%); top: 50%; left: 30%; transform: translate(-50%, -50%); pointer-events: none; }
+.hero-glow-2 { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(255,85,0,0.05) 0%, transparent 70%); top: 20%; right: 0; pointer-events: none; }
+.hero-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 2; }
+.hero-left { animation: fadeRight 0.9s cubic-bezier(0.22,1,0.36,1) 0.2s both; }
+.hero-right { animation: fadeLeft 0.9s cubic-bezier(0.22,1,0.36,1) 0.4s both; }
+@keyframes fadeRight { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeLeft { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,212,212,0.08); border: 1px solid rgba(0,212,212,0.25); border-radius: 4px; padding: 7px 14px; font-size: 12px; font-weight: 600; color: var(--teal); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 24px; }
+.badge-dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; box-shadow: 0 0 8px var(--teal); animation: blink 1.5s ease-in-out infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.hero h1 { font-family: "Barlow Condensed", sans-serif; font-size: clamp(52px, 6vw, 84px); font-weight: 900; line-height: 0.95; color: var(--white); letter-spacing: -0.01em; margin-bottom: 28px; text-transform: uppercase; }
+.hero h1 .acc-t { color: var(--teal); text-shadow: 0 0 60px rgba(0,212,212,0.4); display: block; }
+.hero h1 .acc-o { color: var(--orange); text-shadow: 0 0 60px rgba(255,85,0,0.4); }
+.hero-sub { font-size: 17px; color: var(--gray); line-height: 1.8; margin-bottom: 36px; max-width: 480px; }
+.trust-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+.trust-pill { display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--light); transition: all 0.3s; cursor: default; }
+.trust-pill:hover { border-color: rgba(0,212,212,0.4); background: rgba(0,212,212,0.06); color: var(--teal); }
+.trust-pill .ti { color: var(--teal); }
+.btn-group { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.btn-primary { display: inline-flex; align-items: center; gap: 12px; background: var(--orange); color: var(--white); font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.05em; text-transform: uppercase; padding: 18px 40px; border-radius: 6px; text-decoration: none; border: none; cursor: pointer; position: relative; overflow: hidden; animation: pulseCTA 3s ease-in-out infinite; transition: all 0.3s; }
+@keyframes pulseCTA { 0%, 100% { box-shadow: 0 0 30px rgba(255,85,0,0.4), inset 0 1px 0 rgba(255,255,255,0.15); } 50% { box-shadow: 0 0 60px rgba(255,85,0,0.7), 0 0 100px rgba(255,85,0,0.2), inset 0 1px 0 rgba(255,255,255,0.15); } }
+.btn-primary::before { content: ""; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); animation: sweep 3s ease-in-out infinite; }
+@keyframes sweep { 0% { left: -100%; } 50%, 100% { left: 100%; } }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 80px rgba(255,85,0,0.8), 0 16px 40px rgba(255,85,0,0.4); }
+.btn-arr { transition: transform 0.3s; }
+.btn-primary:hover .btn-arr { transform: translateX(5px); }
+.btn-note { font-size: 13px; color: var(--gray); display: flex; align-items: center; gap: 6px; }
+.btn-note span { color: var(--teal); }
+
+/* HERO CARD */
+.hero-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 16px; padding: 40px; position: relative; overflow: hidden; backdrop-filter: blur(10px); }
+.hero-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--teal), var(--orange)); }
+.disc-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
+.disc-sym { font-family: "Barlow Condensed", sans-serif; font-size: 36px; font-weight: 900; color: var(--teal); }
+.disc-num { font-family: "Barlow Condensed", sans-serif; font-size: 100px; font-weight: 900; line-height: 1; color: var(--white); text-shadow: 0 0 60px rgba(0,212,212,0.3); letter-spacing: -0.03em; }
+.disc-lbl { font-family: "Barlow Condensed", sans-serif; font-size: 14px; font-weight: 700; color: var(--teal); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.offer-ul { list-style: none; margin-bottom: 28px; }
+.offer-ul li { display: flex; align-items: center; gap: 12px; padding: 9px 0; font-size: 15px; color: var(--light); border-bottom: 1px solid rgba(255,255,255,0.04); }
+.offer-ul li:last-child { border-bottom: none; }
+.oc { width: 22px; height: 22px; background: rgba(0,212,212,0.15); border: 1px solid rgba(0,212,212,0.4); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--teal); flex-shrink: 0; }
+
+/* STATS */
+.stats-bar { background: rgba(0,212,212,0.03); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 32px 48px; position: relative; z-index: 2; }
+.stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+.stat-item { position: relative; }
+.stat-item:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 10%; height: 80%; width: 1px; background: var(--border); }
+.stat-num { font-family: "Barlow Condensed", sans-serif; font-size: 52px; font-weight: 900; color: var(--white); line-height: 1; margin-bottom: 6px; display: block; }
+.stat-num .t { color: var(--teal); text-shadow: var(--glow-teal); }
+.stat-lbl { font-size: 12px; color: var(--gray); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* SECTIONS */
+.section { padding: 100px 48px; position: relative; z-index: 2; }
+.container { max-width: 1200px; margin: 0 auto; }
+.eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.eline { width: 32px; height: 2px; background: var(--teal); box-shadow: var(--glow-teal); }
+.etxt { font-family: "Barlow Condensed", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); }
+.section-title { font-family: "Barlow Condensed", sans-serif; font-size: clamp(36px, 4vw, 56px); font-weight: 900; color: var(--white); line-height: 1.05; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 16px; }
+.section-title .o { color: var(--orange); text-shadow: 0 0 40px rgba(255,85,0,0.3); }
+.section-title .t { color: var(--teal); text-shadow: 0 0 40px rgba(0,212,212,0.3); }
+.section-sub { font-size: 16px; color: var(--gray); line-height: 1.8; max-width: 560px; margin-bottom: 56px; }
+
+/* FEATURES */
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.feat-card { background: var(--dark); padding: 40px 36px; transition: all 0.4s; position: relative; overflow: hidden; }
+.feat-card::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 0; background: linear-gradient(to top, rgba(0,212,212,0.05), transparent); transition: height 0.4s; }
+.feat-card:hover { background: rgba(0,212,212,0.04); }
+.feat-card:hover::after { height: 100%; }
+.feat-num { font-family: "Barlow Condensed", sans-serif; font-size: 60px; font-weight: 900; color: rgba(0,212,212,0.08); line-height: 1; margin-bottom: 16px; transition: color 0.4s; }
+.feat-card:hover .feat-num { color: rgba(0,212,212,0.15); }
+.feat-icon { font-size: 36px; margin-bottom: 14px; display: block; filter: drop-shadow(0 0 8px rgba(0,212,212,0.3)); }
+.feat-title { font-family: "Barlow Condensed", sans-serif; font-size: 22px; font-weight: 800; color: var(--white); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 10px; }
+.feat-body { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+/* MID */
+.mid-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.mid-grid.flip { direction: rtl; }
+.mid-grid.flip > * { direction: ltr; }
+.mid-vis { position: relative; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.mid-vis-inner { width: 100%; height: 100%; background: linear-gradient(135deg, var(--dark), var(--navy)); display: flex; align-items: center; justify-content: center; font-size: 100px; position: relative; }
+.mid-vis-inner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,212,212,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,212,0.02) 1px, transparent 1px); background-size: 30px 30px; }
+.mid-badge { position: absolute; bottom: 20px; right: 20px; background: var(--orange); color: var(--white); font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; padding: 10px 18px; border-radius: 6px; box-shadow: var(--glow-orange); }
+.mid-p { font-size: 16px; color: var(--gray); line-height: 1.8; margin-bottom: 16px; }
+.hi-row { display: flex; gap: 20px; margin-top: 28px; flex-wrap: wrap; }
+.hi-item { display: flex; align-items: center; gap: 12px; }
+.hi-ico { width: 44px; height: 44px; background: rgba(0,212,212,0.08); border: 1px solid rgba(0,212,212,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; transition: all 0.3s; }
+.hi-item:hover .hi-ico { background: rgba(0,212,212,0.15); box-shadow: var(--glow-teal); }
+.hi-t { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 14px; color: var(--white); text-transform: uppercase; }
+.hi-s { font-size: 12px; color: var(--gray); }
+
+/* TESTIMONIALS */
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.testi-card { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 12px; padding: 32px; position: relative; transition: all 0.4s; overflow: hidden; }
+.testi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 0; background: linear-gradient(180deg, rgba(0,212,212,0.07), transparent); transition: height 0.4s; }
+.testi-card:hover { border-color: rgba(0,212,212,0.35); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,212,212,0.07); }
+.testi-card:hover::before { height: 100%; }
+.qi { font-size: 60px; color: rgba(0,212,212,0.1); line-height: 1; font-family: Georgia, serif; margin-bottom: 14px; display: block; }
+.rt { font-size: 14px; color: var(--light); line-height: 1.8; font-style: italic; margin-bottom: 20px; }
+.rrow { display: flex; align-items: center; gap: 14px; }
+.ravi { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--teal-dim), var(--navy)); border: 2px solid rgba(0,212,212,0.3); display: flex; align-items: center; justify-content: center; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 16px; color: var(--white); flex-shrink: 0; }
+.rname { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 15px; color: var(--white); text-transform: uppercase; letter-spacing: 0.05em; }
+.rloc { font-size: 12px; color: var(--gray); margin-top: 2px; }
+.stars { color: #FFB800; font-size: 13px; margin-bottom: 12px; letter-spacing: 2px; }
+
+/* BOOKING */
+.booking-section { background: var(--black); position: relative; overflow: hidden; }
+.booking-hdr { text-align: center; margin-bottom: 64px; }
+.booking-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: start; }
+.form-box { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 16px; padding: 48px; position: relative; overflow: hidden; }
+.form-box::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--teal), var(--orange)); }
+.form-ey { font-family: "Barlow Condensed", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+.form-ttl { font-family: "Barlow Condensed", sans-serif; font-size: 32px; font-weight: 900; color: var(--white); text-transform: uppercase; margin-bottom: 6px; }
+.form-ttl span { color: var(--orange); text-shadow: 0 0 30px rgba(255,85,0,0.4); }
+.form-sb { font-size: 14px; color: var(--gray); margin-bottom: 28px; }
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.fful { margin-bottom: 14px; }
+.flbl { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 8px; }
+.freq { color: var(--orange); }
+.finp, .ftxt { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 14px 16px; font-family: "Barlow", sans-serif; font-size: 14px; color: var(--white); transition: all 0.3s; outline: none; }
+.finp::placeholder, .ftxt::placeholder { color: rgba(255,255,255,0.2); }
+.finp:focus, .ftxt:focus { border-color: rgba(0,212,212,0.5); background: rgba(0,212,212,0.04); box-shadow: 0 0 0 3px rgba(0,212,212,0.08), var(--glow-teal); }
+.ftxt { height: 90px; resize: none; }
+.cblk { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0; padding: 12px; background: rgba(255,255,255,0.02); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); }
+.cblk input[type=checkbox] { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; accent-color: var(--teal); cursor: pointer; }
+.ctxt { font-size: 11px; color: var(--gray); line-height: 1.6; }
+.btn-sub { width: 100%; background: var(--orange); color: var(--white); font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.05em; text-transform: uppercase; padding: 18px 32px; border-radius: 8px; border: none; cursor: pointer; margin-top: 18px; position: relative; overflow: hidden; animation: pulseCTA 3s ease-in-out infinite; transition: all 0.3s; }
+.btn-sub::before { content: ""; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); animation: sweep 3s ease-in-out infinite; }
+.btn-sub:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(255,85,0,0.7); }
+.form-ftr { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 14px; }
+.form-ftr a { color: var(--teal); font-size: 12px; text-decoration: none; opacity: 0.7; transition: opacity 0.2s; }
+.form-ftr a:hover { opacity: 1; }
+.form-ftr .sep { color: var(--border); font-size: 12px; }
+.form-gua { text-align: center; font-size: 12px; color: var(--gray); margin-top: 8px; }
+
+/* OFFER SIDEBAR */
+.offer-box { display: flex; flex-direction: column; gap: 20px; }
+.offer-main { background: rgba(0,212,212,0.04); border: 1px solid rgba(0,212,212,0.2); border-radius: 16px; padding: 36px; position: relative; overflow: hidden; }
+.offer-main::after { content: ""; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(0,212,212,0.08), transparent); pointer-events: none; }
+.offer-tag { font-family: "Barlow Condensed", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.offer-tag::before { content: ""; width: 20px; height: 1px; background: var(--teal); }
+.offer-big { font-family: "Barlow Condensed", sans-serif; font-size: 80px; font-weight: 900; color: var(--white); line-height: 1; text-shadow: 0 0 80px rgba(0,212,212,0.3); margin-bottom: 4px; }
+.offer-big sup { font-size: 36px; color: var(--teal); vertical-align: super; }
+.offer-desc { font-size: 14px; color: var(--teal); margin-bottom: 20px; }
+.odiv { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+.oitems { list-style: none; }
+.oitems li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--light); padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.oitems li:last-child { border-bottom: none; }
+.ocheck { width: 18px; height: 18px; background: rgba(0,212,212,0.15); border: 1px solid rgba(0,212,212,0.3); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--teal); flex-shrink: 0; }
+
+/* CALENDAR */
+.cal-box { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+.cal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.cal-ttl { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 14px; color: var(--white); text-transform: uppercase; letter-spacing: 0.05em; }
+.cal-nav { color: var(--teal); cursor: pointer; font-weight: 700; font-size: 18px; padding: 4px 8px; border-radius: 4px; border: none; background: transparent; transition: background 0.2s; }
+.cal-nav:hover { background: rgba(0,212,212,0.1); }
+.cal-my { font-size: 13px; color: var(--gray); }
+.cal-meta { display: flex; gap: 14px; font-size: 12px; color: var(--gray); margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.cal-meta span { display: flex; align-items: center; gap: 4px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cdh { text-align: center; font-family: "Barlow Condensed", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--gray); padding: 6px 2px; }
+.cd { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--gray); border-radius: 6px; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+.cd.av { color: var(--light); }
+.cd.av:hover { background: rgba(0,212,212,0.1); color: var(--teal); }
+.cd.td { border: 1px solid rgba(0,212,212,0.4); color: var(--teal); font-weight: 700; }
+.cd.sel { background: var(--teal-dim); color: var(--white); font-weight: 700; box-shadow: 0 0 16px rgba(0,212,212,0.4); }
+.cd.dis { color: rgba(255,255,255,0.08); cursor: default; }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.faq-side { background: rgba(0,212,212,0.04); border: 1px solid rgba(0,212,212,0.15); border-radius: 16px; padding: 40px; }
+.faq-side-t { font-family: "Barlow Condensed", sans-serif; font-weight: 900; font-size: 32px; color: var(--white); text-transform: uppercase; margin-bottom: 12px; }
+.faq-side-s { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 28px; }
+.faq-contact { display: flex; flex-direction: column; gap: 12px; }
+.faq-contact a { display: flex; align-items: center; gap: 10px; color: var(--teal); font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 18px; text-decoration: none; letter-spacing: 0.05em; transition: all 0.3s; }
+.faq-contact a:hover { text-shadow: var(--glow-teal); }
+.faq-list { display: flex; flex-direction: column; gap: 10px; }
+.faq-item { border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden; transition: border-color 0.3s; }
+.faq-item.open { border-color: rgba(0,212,212,0.3); }
+.faq-q { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; cursor: pointer; gap: 16px; }
+.faq-qt { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 16px; color: var(--white); text-transform: uppercase; letter-spacing: 0.03em; }
+.faq-tog { width: 24px; height: 24px; background: rgba(0,212,212,0.1); border: 1px solid rgba(0,212,212,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--teal); flex-shrink: 0; transition: all 0.3s; font-weight: 700; }
+.faq-item.open .faq-tog { background: var(--teal-dim); color: var(--white); transform: rotate(45deg); }
+.faq-a { display: none; padding: 14px 20px 18px; font-size: 14px; color: var(--gray); line-height: 1.8; border-top: 1px solid rgba(255,255,255,0.04); }
+.faq-a.show { display: block; }
+
+/* FENCE */
+.fence-section { background: linear-gradient(135deg, var(--dark), var(--navy)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+.fence-section::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(0,212,212,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,212,0.02) 1px, transparent 1px); background-size: 40px 40px; }
+.fence-grid { display: grid; grid-template-columns: auto 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+.fence-emo { font-size: 120px; animation: float 4s ease-in-out infinite; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5)); }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+.fence-t { font-family: "Barlow Condensed", sans-serif; font-size: clamp(36px, 4vw, 60px); font-weight: 900; color: var(--white); text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 20px; line-height: 1.05; }
+.fence-t span { color: var(--teal); text-shadow: var(--glow-teal); }
+.fence-p { font-size: 16px; color: var(--gray); line-height: 1.8; margin-bottom: 14px; }
+
+/* FOOTER */
+footer { background: var(--dark); border-top: 1px solid var(--border); padding: 48px; position: relative; z-index: 2; }
+.foot-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+.foot-inner img { height: 44px; width: auto; filter: brightness(0) invert(1); opacity: 0.6; margin-bottom: 20px; }
+.foot-links { display: flex; justify-content: center; gap: 32px; margin-bottom: 16px; }
+.foot-links a { font-size: 13px; color: var(--gray); text-decoration: none; transition: color 0.2s; }
+.foot-links a:hover { color: var(--teal); }
+.foot-copy { font-size: 12px; color: rgba(136,146,164,0.5); }
+
+/* STICKY */
+#sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(5,10,18,0.96); backdrop-filter: blur(20px); border-top: 1px solid rgba(0,212,212,0.2); padding: 14px 48px; display: none; align-items: center; justify-content: space-between; z-index: 999; gap: 24px; }
+.sbar-txt { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 17px; color: var(--white); }
+.sbar-txt span { color: var(--orange); text-shadow: 0 0 20px rgba(255,85,0,0.5); }
+.sbar-btn { background: var(--orange); color: var(--white); font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 0.05em; text-transform: uppercase; padding: 12px 28px; border-radius: 6px; text-decoration: none; white-space: nowrap; box-shadow: var(--glow-orange); animation: pulseCTA 3s ease-in-out infinite; transition: all 0.3s; }
+.sbar-btn:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(255,85,0,0.7); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .hero, .section { padding: 60px 20px; }
+  .hero-inner, .mid-grid, .mid-grid.flip, .booking-grid, .faq-grid, .fence-grid, .testi-grid, .features-grid { grid-template-columns: 1fr; direction: ltr; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .stats-bar { padding: 24px 20px; }
+  #sticky-bar { padding: 12px 20px; flex-direction: column; }
+  .form-box { padding: 24px 20px; }
+  .frow { grid-template-columns: 1fr; }
+  .btn-group { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="particle-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="z">
+  <div class="nav-logo">
+    <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:42px;height:42px;">
+  <circle cx="21" cy="21" r="21" fill="#00D4D4" opacity="0.12"/>
+  <path d="M21 7 L21 35 M13 14 L21 7 L29 14 M13 28 L21 35 L29 28 M7 21 L35 21 M13 14 L7 21 L13 28 M29 14 L35 21 L29 28" stroke="#00D4D4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="21" cy="21" r="4" fill="#FF5500"/>
+</svg>
+<div style="display:flex;flex-direction:column;">
+  <span style="font-family:Barlow Condensed,sans-serif;font-weight:900;font-size:20px;color:#FFFFFF;letter-spacing:0.1em;">CLIMAFORGE</span>
+  <span style="font-family:Barlow Condensed,sans-serif;font-size:9px;font-weight:600;color:#8892A4;letter-spacing:0.2em;text-transform:uppercase;">HVAC Solutions</span>
+</div>
+  </div>
+  <div class="nav-right">
+    <a href="tel:5558004822" class="nav-phone">📞 (555) 800-4822</a>
+    <a href="#booking" class="nav-cta">Claim $30 Off →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero z">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge"><span class="badge-dot"></span> Limited Time Offer — Ends Soon</div>
+      <h1>Save <span class="acc-t">$30</span> On Your Next <span class="acc-o">HVAC</span> Service</h1>
+      <p class="hero-sub">Claim your discount + get a free diagnostic quote from a licensed local specialist — no pressure, no surprises, no upsells. Ever.</p>
+      <div class="trust-row">
+        <div class="trust-pill"><span class="ti">✓</span> Licensed & Insured</div>
+        <div class="trust-pill"><span class="ti">⭐</span> 4.9-Star Rated</div>
+        <div class="trust-pill"><span class="ti">🔧</span> 10+ Years</div>
+        <div class="trust-pill"><span class="ti">⚡</span> 1-Hour Response</div>
+      </div>
+      <div class="btn-group">
+        <a href="#booking" class="btn-primary">Claim My $30 Discount <span class="btn-arr">→</span></a>
+        <p class="btn-note">🔒 No payment. <span>Free quote included.</span></p>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="disc-row"><span class="disc-sym">$</span><span class="disc-num">30</span></div>
+        <p class="disc-lbl">Off Any Service Over $100 — Sent To Your Email Instantly</p>
+        <ul class="offer-ul">
+          <li><span class="oc">✓</span> Free diagnostic quote visit</li>
+          <li><span class="oc">✓</span> $30 off any service over $100</li>
+          <li><span class="oc">✓</span> Response within 1 hour guaranteed</li>
+          <li><span class="oc">✓</span> Licensed & insured technician</li>
+          <li><span class="oc">✓</span> Zero pressure, zero obligation</li>
+        </ul>
+        <a href="#booking" class="btn-primary" style="width:100%;justify-content:center;font-size:16px;padding:14px 24px;">Get My Free Quote + $30 Off →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar z">
+  <div class="stats-inner">
+    <div class="stat-item reveal"><span class="stat-num"><span class="t" data-count="500">0</span>+</span><span class="stat-lbl">Homes Serviced</span></div>
+    <div class="stat-item reveal d1"><span class="stat-num"><span class="t" data-count="10">0</span>+</span><span class="stat-lbl">Years Experience</span></div>
+    <div class="stat-item reveal d2"><span class="stat-num"><span class="t" data-count="49">0</span>★</span><span class="stat-lbl">Average Rating</span></div>
+    <div class="stat-item reveal d3"><span class="stat-num"><span class="t" data-count="1">0</span>hr</span><span class="stat-lbl">Response Time</span></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section z" style="background:linear-gradient(180deg,var(--black) 0%,var(--dark) 100%);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px;">
+      <div class="eyebrow" style="justify-content:center;"><div class="eline"></div><span class="etxt">What You Get</span><div class="eline"></div></div>
+      <h2 class="section-title">What You Get With Every <span class="t">Quote</span></h2>
+      <p class="section-sub" style="margin:16px auto 0;text-align:center;">No guesswork. No hidden fees. Clear answers about your system — and a $30 discount ready the moment you book.</p>
+    </div>
+    <div class="features-grid reveal">
+      <div class="feat-card"><div class="feat-num">01</div><span class="feat-icon">🔍</span><h3 class="feat-title">Root Cause Diagnosis</h3><p class="feat-body">We pinpoint exactly what's affecting your airflow, efficiency, and comfort — before any work begins. No guessing, no wasted money.</p></div>
+      <div class="feat-card"><div class="feat-num">02</div><span class="feat-icon">📋</span><h3 class="feat-title">Honest System Report</h3><p class="feat-body">You get a clear breakdown of your system's condition with realistic recommendations — not a sales pitch designed to empty your wallet.</p></div>
+      <div class="feat-card"><div class="feat-num">03</div><span class="feat-icon">🗺️</span><h3 class="feat-title">Your Next Step, Defined</h3><p class="feat-body">Walk away knowing exactly what to fix, what to watch, and what it'll cost — so you decide with confidence and zero pressure.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MID 1 -->
+<section class="section z" style="background:var(--black);">
+  <div class="container">
+    <div class="mid-grid reveal">
+      <div class="mid-vis"><div class="mid-vis-inner">🔧</div><div class="mid-badge">Free Quote Visit</div></div>
+      <div>
+        <div class="eyebrow"><div class="eline"></div><span class="etxt">Know Before You Commit</span></div>
+        <h2 class="section-title" style="font-size:clamp(28px,3vw,44px);">Most Companies Upsell You Before You Know <span class="o">What's Wrong</span></h2>
+        <p class="mid-p">We do it differently. Our free quote visit gives you a full picture of your system's health — so you can make a smart, pressure-free decision.</p>
+        <p class="mid-p">No technician will start any work or charge anything without your explicit approval. That's the CLIMAFORGE promise.</p>
+        <div class="hi-row">
+          <div class="hi-item"><div class="hi-ico">🛡️</div><div><div class="hi-t">No Hidden Fees</div><div class="hi-s">Transparent always</div></div></div>
+          <div class="hi-item"><div class="hi-ico">⚡</div><div><div class="hi-t">Fast Response</div><div class="hi-s">Within 1 hour</div></div></div>
+          <div class="hi-item"><div class="hi-ico">🏅</div><div><div class="hi-t">Licensed</div><div class="hi-s">Fully certified</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MID 2 -->
+<section class="section z" style="background:var(--dark);">
+  <div class="container">
+    <div class="mid-grid flip reveal">
+      <div class="mid-vis"><div class="mid-vis-inner">👨‍🔧</div><div class="mid-badge">Stress-Free</div></div>
+      <div>
+        <div class="eyebrow"><div class="eline"></div><span class="etxt">Simple & Professional</span></div>
+        <h2 class="section-title" style="font-size:clamp(28px,3vw,44px);">Simple, Professional, & <span class="t">Stress-Free</span></h2>
+        <p class="mid-p">We respect your time and your home. You'll get clear findings, honest pricing, and zero pressure — just expert service around your schedule.</p>
+        <p class="mid-p">Walk away confident and informed — not confused or pressured. That's how every CLIMAFORGE visit goes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section z" style="background:var(--black);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px;">
+      <div class="eyebrow" style="justify-content:center;"><div class="eline"></div><span class="etxt">Real Customers</span><div class="eline"></div></div>
+      <h2 class="section-title">What Our <span class="t">Customers</span> Say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal"><span class="qi">"</span><div class="stars">★★★★★</div><p class="rt">"Finally an HVAC company that didn't try to sell me something I didn't need. They told me exactly what was wrong and fixed it same day. Used my $30 coupon too!"</p><div class="rrow"><div class="ravi">MR</div><div><div class="rname">Mike R.</div><div class="rloc">📍 Houston, TX</div></div></div></div>
+      <div class="testi-card reveal d1"><span class="qi">"</span><div class="stars">★★★★★</div><p class="rt">"Got a callback within 30 minutes of submitting the form. Tech was professional and upfront about everything. 10/10 would recommend to anyone in the area."</p><div class="rrow"><div class="ravi" style="background:linear-gradient(135deg,var(--orange-dim),#8B2500);">SL</div><div><div class="rname">Sandra L.</div><div class="rloc">📍 Phoenix, AZ</div></div></div></div>
+      <div class="testi-card reveal d2"><span class="qi">"</span><div class="stars">★★★★★</div><p class="rt">"AC went out before summer. These guys came out fast, gave me a free quote, and had it running again by that afternoon. Fast, honest, and affordable."</p><div class="rrow"><div class="ravi" style="background:linear-gradient(135deg,#2D3748,#4A5568);">JT</div><div><div class="rname">James T.</div><div class="rloc">📍 Dallas, TX</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section booking-section z" id="booking">
+  <div class="container">
+    <div class="booking-hdr reveal">
+      <div class="eyebrow" style="justify-content:center;"><div class="eline"></div><span class="etxt">Claim Your Offer</span><div class="eline"></div></div>
+      <h2 class="section-title">You're One Step Away From Your <span class="o">Free Quote!</span></h2>
+      <p class="section-sub" style="margin:16px auto 0;text-align:center;">Complete your booking — your $30 discount is already on its way to your inbox.</p>
+    </div>
+    <div class="booking-grid">
+      <div class="form-box reveal" style="padding:0;background:transparent;border:none;box-shadow:none;">
+<iframe
+    src="https://api.leadconnectorhq.com/widget/form/yb1ye7znYBfQ0NSzrQix"
+    style="width:100%;height:100%;border:none;border-radius:8px;min-height:947px;"
+    id="inline-yb1ye7znYBfQ0NSzrQix" 
+    data-layout="{'id':'INLINE'}"
+    data-trigger-type="alwaysShow"
+    data-trigger-value=""
+    data-activation-type="alwaysActivated"
+    data-activation-value=""
+    data-deactivation-type="neverDeactivate"
+    data-deactivation-value=""
+    data-form-name="Form 3"
+    data-height="947"
+    data-layout-iframe-id="inline-yb1ye7znYBfQ0NSzrQix"
+    data-form-id="yb1ye7znYBfQ0NSzrQix"
+    title="Form 3"
+></iframe>
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
+</div>
+      <div class="offer-box reveal d1">
+        <div class="offer-main">
+          <div class="offer-tag">Your Exclusive Discount</div>
+          <div class="offer-big"><sup>$</sup>30</div>
+          <p class="offer-desc">Off any service over $100 — sent to your email instantly</p>
+          <hr class="odiv">
+          <ul class="oitems">
+            <li><span class="ocheck">✓</span> Free diagnostic quote visit</li>
+            <li><span class="ocheck">✓</span> $30 off any service over $100</li>
+            <li><span class="ocheck">✓</span> Response within 1 hour</li>
+            <li><span class="ocheck">✓</span> Licensed &amp; insured tech</li>
+            <li><span class="ocheck">✓</span> Zero pressure, zero obligation</li>
+          </ul>
+        </div>
+        <div class="cal-box">
+          <div class="cal-hdr">
+            <button class="cal-nav">‹</button>
+            <div style="text-align:center;"><div class="cal-ttl">Free Quote Visit</div><div class="cal-my">May 2026</div></div>
+            <button class="cal-nav">›</button>
+          </div>
+          <div class="cal-meta"><span>🕐 30 min</span><span>🌏 Asia/Manila (GMT+8)</span></div>
+          <div class="cal-grid">
+            <div class="cdh">Su</div><div class="cdh">Mo</div><div class="cdh">Tu</div><div class="cdh">We</div><div class="cdh">Th</div><div class="cdh">Fr</div><div class="cdh">Sa</div>
+            <div class="cd dis"></div><div class="cd dis"></div><div class="cd dis"></div><div class="cd dis"></div><div class="cd av">1</div><div class="cd av">2</div><div class="cd av">3</div>
+            <div class="cd av">4</div><div class="cd td">5</div><div class="cd av">6</div><div class="cd av">7</div><div class="cd av">8</div><div class="cd av">9</div><div class="cd av">10</div>
+            <div class="cd av">11</div><div class="cd av">12</div><div class="cd av">13</div><div class="cd av">14</div><div class="cd av">15</div><div class="cd av">16</div><div class="cd av">17</div>
+            <div class="cd av">18</div><div class="cd sel">19</div><div class="cd av">20</div><div class="cd av">21</div><div class="cd av">22</div><div class="cd av">23</div><div class="cd av">24</div>
+            <div class="cd av">25</div><div class="cd av">26</div><div class="cd av">27</div><div class="cd av">28</div><div class="cd av">29</div><div class="cd av">30</div><div class="cd av">31</div>
+          </div>
+          <p style="font-size:11px;color:var(--gray);margin-top:10px;text-align:center;">🌐 GMT+08:00 Asia/Manila (GMT+8)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section z" style="background:var(--dark);">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="faq-side reveal">
+        <div class="eyebrow" style="margin-bottom:14px;"><div class="eline"></div><span class="etxt">Got Questions?</span></div>
+        <h3 class="faq-side-t">We've Got Answers</h3>
+        <p class="faq-side-s">Everything you need to know before booking your free quote visit. Still not sure? Call us directly.</p>
+        <div class="faq-contact">
+          <a href="tel:5558004822">📞 (555) 800-4822</a>
+          <a href="mailto:hello@climaforge.com">✉️ hello@climaforge.com</a>
+        </div>
+      </div>
+      <div class="faq-list reveal d1">
+        <div class="faq-item open"><div class="faq-q"><span class="faq-qt">Is the quote really free?</span><div class="faq-tog">+</div></div><div class="faq-a show">Yes, 100%. There's no cost to get a diagnostic quote and no obligation to book any service afterward. We believe you should know what you're dealing with before spending a dime.</div></div>
+        <div class="faq-item"><div class="faq-q"><span class="faq-qt">How soon can someone come out?</span><div class="faq-tog">+</div></div><div class="faq-a">In most cases we can schedule within 24–48 hours. For urgent issues like a broken AC in summer, we do our best to get to you the same day.</div></div>
+        <div class="faq-item"><div class="faq-q"><span class="faq-qt">Do you service my area?</span><div class="faq-tog">+</div></div><div class="faq-a">We serve multiple cities and surrounding areas. Enter your zip code in the form and we'll confirm coverage right away.</div></div>
+        <div class="faq-item"><div class="faq-q"><span class="faq-qt">What if I just need a repair?</span><div class="faq-tog">+</div></div><div class="faq-a">No problem — our quote visit covers any HVAC issue, whether it's a quick repair, a full tune-up, or something in between. We diagnose first, then recommend.</div></div>
+        <div class="faq-item"><div class="faq-q"><span class="faq-qt">Will I be pressured to buy?</span><div class="faq-tog">+</div></div><div class="faq-a">Never. Our job is to give you honest information. What you do with it is entirely up to you. No hard sells, no scare tactics — that's the CLIMAFORGE promise.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FENCE -->
+<section class="section fence-section z">
+  <div class="container">
+    <div class="fence-grid reveal">
+      <div class="fence-emo">🤔</div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:14px;"><div class="eline"></div><span class="etxt">Still Deciding?</span></div>
+        <h2 class="fence-t">Still On The <span>Fence?</span></h2>
+        <p class="fence-p">We get it — you've probably dealt with HVAC companies that showed up, found "problems everywhere," and handed you a $2,000 bill before you knew what hit you.</p>
+        <p class="fence-p">CLIMAFORGE was built for homeowners who are tired of being upsold. Our free quote visit is exactly that — free. No catch, no pressure, no surprise invoice.</p>
+        <a href="#booking" class="btn-primary" style="margin-top:28px;display:inline-flex;">Get My Free Quote + $30 Off <span class="btn-arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="z">
+  <div class="foot-inner">
+    <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:36px;height:36px;opacity:0.6;">
+  <circle cx="21" cy="21" r="21" fill="#00D4D4" opacity="0.12"/>
+  <path d="M21 7 L21 35 M13 14 L21 7 L29 14 M13 28 L21 35 L29 28 M7 21 L35 21 M13 14 L7 21 L13 28 M29 14 L35 21 L29 28" stroke="#00D4D4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="21" cy="21" r="4" fill="#FF5500"/>
+</svg>
+<span style="font-family:Barlow Condensed,sans-serif;font-weight:900;font-size:20px;color:#FFFFFF;letter-spacing:0.1em;opacity:0.6;">CLIMAFORGE</span>
+    <div class="foot-links">
+      <a href="privacy-policy.html" target="_blank">Privacy Policy</a>
+      <a href="terms-of-service.html" target="_blank">Terms of Service</a>
+      <a href="tel:5558004822">(555) 800-4822</a>
+    </div>
+    <p class="foot-copy">© 2025 CLIMAFORGE HVAC Solutions. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- STICKY -->
+<div id="sticky-bar">
+  <div class="sbar-txt">🎁 Limited Offer: <span>$30 Off</span> Any HVAC Service Over $100</div>
+  <a href="#booking" class="sbar-btn">Claim My $30 Discount →</a>
+</div>
+
+<script>
+// PARTICLES
+const canvas = document.getElementById("particle-canvas");
+const ctx = canvas.getContext("2d");
+let particles = [], W, H;
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+function mkP() { return { x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.3, vy: (Math.random()-.5)*.3, r: Math.random()*1.5+.5, a: Math.random()*.4+.1, c: Math.random()>.6?"0,212,212":"255,255,255" }; }
+function init() { particles=[]; for(let i=0;i<80;i++) particles.push(mkP()); }
+function draw() {
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p => {
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>W) p.vx*=-1;
+    if(p.y<0||p.y>H) p.vy*=-1;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${p.c},${p.a})`; ctx.fill();
+  });
+  for(let i=0;i<particles.length;i++) for(let j=i+1;j<particles.length;j++) {
+    const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y, d=Math.sqrt(dx*dx+dy*dy);
+    if(d<120) { ctx.beginPath(); ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y); ctx.strokeStyle=`rgba(0,212,212,${.06*(1-d/120)})`;ctx.lineWidth=.5;ctx.stroke(); }
+  }
+  requestAnimationFrame(draw);
+}
+resize(); init(); draw();
+window.addEventListener("resize",()=>{resize();init();});
+
+// REVEAL
+const revEls = document.querySelectorAll(".reveal");
+const obs = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target);}});},{threshold:.1});
+revEls.forEach(el=>obs.observe(el));
+
+// COUNTERS
+function animCount(el,target) {
+  let cur=0,inc=target/60;
+  const isD=String(target).includes(".");
+  const t=setInterval(()=>{
+    cur+=inc; if(cur>=target){cur=target;clearInterval(t);}
+    el.textContent=isD?cur.toFixed(1):Math.floor(cur);
+  },20);
+}
+const cObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){animCount(e.target,parseFloat(e.target.getAttribute("data-count")));cObs.unobserve(e.target);}});},{threshold:.5});
+document.querySelectorAll("[data-count]").forEach(el=>cObs.observe(el));
+
+// STICKY
+const sbar=document.getElementById("sticky-bar");
+window.addEventListener("scroll",()=>{sbar.style.display=window.scrollY>400?"flex":"none";});
+
+// FAQ
+document.querySelectorAll(".faq-q").forEach(q=>{
+  q.addEventListener("click",()=>{
+    const item=q.parentElement,ans=item.querySelector(".faq-a"),isOpen=item.classList.contains("open");
+    document.querySelectorAll(".faq-item").forEach(i=>{i.classList.remove("open");i.querySelector(".faq-a").classList.remove("show");});
+    if(!isOpen){item.classList.add("open");ans.classList.add("show");}
+  });
+});
+
+// CALENDAR
+document.querySelectorAll(".cd.av").forEach(d=>{
+  d.addEventListener("click",()=>{document.querySelectorAll(".cd").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");});
+});
+</script>
+</body>
+</html>
